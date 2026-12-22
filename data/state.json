@@ -1,0 +1,362 @@
+{
+  "people": [
+    {
+      "id": "negro",
+      "name": "El negro",
+      "color": "#f3efe6"
+    },
+    {
+      "id": "alvin",
+      "name": "Alvin",
+      "color": "#3dd6ff"
+    },
+    {
+      "id": "colito",
+      "name": "Colito",
+      "color": "#ff7a3c"
+    },
+    {
+      "id": "gerges",
+      "name": "Gerges",
+      "color": "#b388ff"
+    },
+    {
+      "id": "nacho",
+      "name": "Nacho",
+      "color": "#5ddea0"
+    },
+    {
+      "id": "jerry",
+      "name": "Jerry",
+      "color": "#ff5d8f"
+    },
+    {
+      "id": "ima",
+      "name": "Ima",
+      "color": "#ffe14a"
+    }
+  ],
+  "cards": [
+    {
+      "id": "grabacion",
+      "order": 1,
+      "title": "Grabación del show multipista",
+      "detail": "Para reemplazos y pistas en vivo.",
+      "status": "en_curso",
+      "assigneeIds": [],
+      "note": "",
+      "tasks": [
+        {
+          "id": "grabacion-1",
+          "text": "Acordar día y horario con los integrantes",
+          "done": false
+        },
+        {
+          "id": "grabacion-2",
+          "text": "Definir el tempo de cada tema y cada enganchado",
+          "done": false
+        },
+        {
+          "id": "grabacion-3",
+          "text": "Conseguir todo el material final",
+          "done": false
+        },
+        {
+          "id": "grabacion-4",
+          "text": "Definir cómo se disparan las pistas en vivo",
+          "done": false
+        },
+        {
+          "id": "grabacion-5",
+          "text": "Gestión de pago",
+          "done": false
+        },
+        {
+          "id": "grabacion-6",
+          "text": "Grabar capas: coros, pads y arreglos",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": "canciones",
+      "order": 2,
+      "title": "Indescifrable y Como si fuera la última vez",
+      "detail": "Producción de las 2 canciones a sacar.",
+      "status": "pendiente",
+      "assigneeIds": [
+        "negro"
+      ],
+      "note": "",
+      "tasks": [
+        {
+          "id": "canciones-1",
+          "text": "Juntar todas las capas de los instrumentos",
+          "done": false
+        },
+        {
+          "id": "canciones-2",
+          "text": "Decidir qué se regraba y qué no",
+          "done": false
+        },
+        {
+          "id": "canciones-3",
+          "text": "Grabación de voces",
+          "done": false
+        },
+        {
+          "id": "canciones-4",
+          "text": "Mezcla y master",
+          "done": false
+        },
+        {
+          "id": "canciones-5",
+          "text": "Pasar el archivo final a quien sube las canciones",
+          "done": false
+        },
+        {
+          "id": "canciones-6",
+          "text": "Suscripción a IA o plugins que hagan falta",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": "intro",
+      "order": 3,
+      "title": "Intro cumbiera y combos",
+      "detail": "La intro rockera sirve para un show propio. Para otros shows hace falta una producción cumbiera.",
+      "status": "pendiente",
+      "assigneeIds": [],
+      "note": "",
+      "tasks": [
+        {
+          "id": "intro-1",
+          "text": "Decidir si se preproduce con Suno, con un percusionista, o con lo que haya",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": "redes",
+      "order": 4,
+      "title": "Contenido para redes",
+      "detail": "Que las redes tengan contenido y que alguien lo genere.",
+      "status": "pendiente",
+      "assigneeIds": [],
+      "note": "",
+      "tasks": [
+        {
+          "id": "redes-1",
+          "text": "Encargarse de que se publique",
+          "done": false
+        },
+        {
+          "id": "redes-2",
+          "text": "Encargarse de generar el contenido",
+          "done": false
+        },
+        {
+          "id": "redes-3",
+          "text": "Definir entre todos el tono y ejecutarlo",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": "booking",
+      "order": 5,
+      "title": "Booking y economía",
+      "detail": "Contestar mensajes, cerrar shows y administrar la plata de la banda.",
+      "status": "pendiente",
+      "assigneeIds": [],
+      "note": "",
+      "tasks": [
+        {
+          "id": "booking-1",
+          "text": "Contestar consultas de shows",
+          "done": false
+        },
+        {
+          "id": "booking-2",
+          "text": "Buscar fechas",
+          "done": false
+        },
+        {
+          "id": "booking-3",
+          "text": "Decidir presupuestos",
+          "done": false
+        },
+        {
+          "id": "booking-4",
+          "text": "Llevar ingresos y egresos en la caja",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": "inears",
+      "order": 6,
+      "title": "Sistema de in-ears",
+      "detail": "Para tocar con pistas hace falta click y monitoreo.",
+      "status": "pendiente",
+      "assigneeIds": [],
+      "note": "",
+      "tasks": [
+        {
+          "id": "inears-1",
+          "text": "Conseguir el sistema de in-ears",
+          "done": false
+        },
+        {
+          "id": "inears-2",
+          "text": "Confirmar que cada integrante lo tiene",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": "plataformas",
+      "order": 7,
+      "title": "Plataformas",
+      "detail": "Subir la música y manejar las cuentas.",
+      "status": "pendiente",
+      "assigneeIds": [],
+      "note": "",
+      "tasks": [
+        {
+          "id": "plataformas-1",
+          "text": "Definir cómo subir las canciones para que estén en historias de Instagram",
+          "done": false
+        },
+        {
+          "id": "plataformas-2",
+          "text": "Manejar la cuenta de CD Baby",
+          "done": false
+        },
+        {
+          "id": "plataformas-3",
+          "text": "Manejar Spotify for Artists",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": "rider",
+      "order": 8,
+      "title": "Rider técnico",
+      "detail": "Con las pistas, el rider cambia según quién toca en cada show.",
+      "status": "pendiente",
+      "assigneeIds": [],
+      "note": "",
+      "tasks": [
+        {
+          "id": "rider-1",
+          "text": "Actualizar el rider si falta alguien, se suma alguien, o cambia el estándar",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": "show",
+      "order": 9,
+      "title": "Show propio",
+      "detail": "Reunión para ver si conviene gestionar un show propio.",
+      "status": "pendiente",
+      "assigneeIds": [],
+      "note": "",
+      "tasks": [
+        {
+          "id": "show-1",
+          "text": "Pactar la reunión",
+          "done": false
+        },
+        {
+          "id": "show-2",
+          "text": "Definir costo y beneficio",
+          "done": false
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": "f5d165d1",
+      "order": 1797876236727,
+      "title": "Nueva tarjeta",
+      "detail": "",
+      "status": "pendiente",
+      "assigneeIds": [],
+      "note": "",
+      "tasks": [],
+      "comments": []
+    }
+  ],
+  "logs": [
+    {
+      "id": "be0effc2",
+      "date": "2027-04-07",
+      "personId": "ima",
+      "cardId": "show",
+      "text": "hoy hice esto",
+      "at": "2026-12-21T17:32:56.980Z"
+    },
+    {
+      "id": "d2083994",
+      "date": "2027-04-07",
+      "personId": "ima",
+      "cardId": "inears",
+      "text": "ademas hice esto otro",
+      "at": "2026-12-21T17:33:14.357Z"
+    },
+    {
+      "id": "100e49fd",
+      "date": "2027-04-07",
+      "personId": "ima",
+      "cardId": "intro",
+      "text": "hice esto",
+      "at": "2026-12-21T17:33:28.301Z"
+    },
+    {
+      "id": "160fb00a",
+      "date": "2027-01-15",
+      "personId": "ima",
+      "cardId": null,
+      "text": "Ensayo, de 20 a 22 en lo del down",
+      "at": "2026-12-21T17:45:24.802Z"
+    }
+  ],
+  "moves": [
+    {
+      "id": "b7f54f8c",
+      "date": "2026-12-21",
+      "kind": "ingreso",
+      "amount": 500,
+      "text": "senia del show",
+      "personId": "ima"
+    },
+    {
+      "id": "0c75dfdc",
+      "date": "2026-12-21",
+      "kind": "ingreso",
+      "amount": 500000,
+      "text": "senia de otro show",
+      "personId": "ima"
+    },
+    {
+      "id": "15959867",
+      "date": "2026-12-21",
+      "kind": "egreso",
+      "amount": 150,
+      "text": "pago al chelo",
+      "personId": "ima"
+    }
+  ]
+}

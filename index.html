@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0b0908" />
+    <meta name="description" content="Gestión 2027 de La Trifulca." />
+    <title>La Trifulca · 2027</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@500;600;700&family=Outfit:wght@300;400;500;600&family=Yellowtail&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="vendor/lenis.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preload" as="image" href="assets/logo.png" />
+  </head>
+  <body class="booting">
+    <div class="progress" id="progress" aria-hidden="true"></div>
+    <svg class="grain" aria-hidden="true">
+      <filter id="grain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#grain)" />
+    </svg>
+
+    <div id="gate" class="gate">
+      <form id="loginForm" class="gate-card">
+        <img class="gate-logo" src="assets/logo.png" alt="La Trifulca" width="2953" height="2075" />
+        <h1>2027</h1>
+        <label class="field">
+          <span>Email</span>
+          <input id="loginEmail" name="email" type="email" autocomplete="username" required />
+        </label>
+        <label class="field">
+          <span>Contraseña</span>
+          <input id="loginPass" name="password" type="password" autocomplete="current-password" required />
+        </label>
+        <p id="loginError" class="form-error" hidden></p>
+        <button class="btn btn-cyan btn-block" type="submit">Entrar</button>
+      </form>
+    </div>
+
+    <div id="app">
+      <header class="nav" id="nav">
+        <a class="nav-brand" href="#top" aria-label="Inicio">
+          <img src="assets/logo.png" alt="" width="2953" height="2075" />
+        </a>
+        <nav class="nav-links" aria-label="Secciones">
+          <a href="#calendario">Calendario</a>
+          <a href="#objetivos">Objetivos</a>
+          <a href="#caja">Caja</a>
+        </nav>
+        <label class="who-pick">
+          <i id="whoDot" aria-hidden="true"></i>
+          <select id="whoSelect" aria-label="Quién sos">
+            <option value="">Quién sos</option>
+          </select>
+        </label>
+        <button class="nav-out" id="logoutBtn" type="button">Salir</button>
+      </header>
+
+      <main>
+        <section class="hero" id="top">
+          <div class="hero-media" aria-hidden="true">
+            <div class="hero-photo" id="heroPhoto"></div>
+            <div class="hero-beam"></div>
+            <div class="hero-beam hero-beam-hot"></div>
+            <div class="hero-shade"></div>
+          </div>
+          <div class="hero-stage">
+            <div class="shell">
+              <div class="logo-lockup">
+                <img class="hero-logo" src="assets/logo.png" alt="La Trifulca. Papá!" width="2953" height="2075" />
+              </div>
+              <h1 class="hero-title">
+                <span class="sr">La Trifulca 2027</span>
+                <span class="hero-year" aria-hidden="true">2027</span>
+              </h1>
+              <div class="hero-foot">
+                <a class="text-link" href="#objetivos">Objetivos</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee-track">
+            <p>
+              Pistas <i></i> Canciones <i></i> Intro <i></i> Redes <i></i> Booking <i></i> In-ears
+              <i></i> Plataformas <i></i> Rider <i></i> Show <i></i> <em>Papá!</em> <i></i>
+            </p>
+            <p>
+              Pistas <i></i> Canciones <i></i> Intro <i></i> Redes <i></i> Booking <i></i> In-ears
+              <i></i> Plataformas <i></i> Rider <i></i> Show <i></i> <em>Papá!</em> <i></i>
+            </p>
+          </div>
+        </div>
+
+        <p class="static-note" id="staticNote" hidden>Los cambios quedan solo en este navegador.</p>
+
+        <section class="cal" id="calendario" aria-labelledby="calTitle">
+          <div class="shell">
+            <div class="cal-toolbar">
+              <h2 id="calTitle">Enero</h2>
+              <div class="cal-switch">
+                <button type="button" id="calPrev" aria-label="Mes anterior">←</button>
+                <button type="button" id="calNext" aria-label="Mes siguiente">→</button>
+              </div>
+            </div>
+            <div class="cal-months" id="calMonths" data-lenis-prevent></div>
+            <div class="crew" id="crew"></div>
+            <div class="cal-body">
+              <div class="cal-sheet">
+                <div class="cal-weekdays" aria-hidden="true">
+                  <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+                </div>
+                <div class="cal-grid" id="calGrid"></div>
+              </div>
+              <aside class="cal-side">
+                <p class="cal-day-label" id="calDayLabel">Elegí un día</p>
+                <ul class="cal-list" id="dayEntries"></ul>
+                <form id="dayForm" hidden>
+                  <label class="field">
+                    <span>Tarjeta</span>
+                    <select id="dayCard"></select>
+                  </label>
+                  <label class="field">
+                    <span>En qué estás</span>
+                    <input id="dayText" maxlength="240" required />
+                  </label>
+                  <p id="dayError" class="form-error" hidden></p>
+                  <button class="btn btn-cyan btn-block" type="submit">Anotar</button>
+                </form>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <section class="board" id="objetivos" aria-labelledby="board-title">
+          <div class="shell">
+            <div class="board-head">
+              <div>
+                <h2 id="board-title">Objetivos</h2>
+                <button class="btn btn-cyan" id="newCard" type="button">Nueva tarjeta</button>
+              </div>
+              <div class="tally">
+                <p class="tally-num"><strong id="tallyDone">0</strong><span id="tallyTotal">/9</span></p>
+                <p class="tally-label">terminadas</p>
+                <div class="tally-track" aria-hidden="true"><span id="tallyBar"></span></div>
+              </div>
+            </div>
+            <div class="filters" id="filters">
+              <input id="search" type="search" placeholder="Buscar" aria-label="Buscar" />
+              <select id="filterStatus" aria-label="Estado"></select>
+              <select id="filterPerson" aria-label="Persona"></select>
+            </div>
+            <p class="empty" id="empty" hidden>Nada</p>
+            <div class="board-grid" id="board"></div>
+          </div>
+        </section>
+
+        <section class="caja" id="caja" aria-labelledby="caja-title">
+          <div class="shell">
+            <div class="board-head">
+              <h2 id="caja-title">Caja</h2>
+              <p class="balance" id="balance">$ 0</p>
+            </div>
+            <form id="cajaForm" class="caja-form">
+              <select id="cajaKind" aria-label="Tipo">
+                <option value="ingreso">Ingreso</option>
+                <option value="egreso">Egreso</option>
+              </select>
+              <input id="cajaAmount" type="number" min="1" step="1" placeholder="Monto" aria-label="Monto" required />
+              <input id="cajaText" type="text" maxlength="200" placeholder="Qué fue" aria-label="Detalle" required />
+              <button class="btn btn-cyan" type="submit">Cargar</button>
+            </form>
+            <p id="cajaError" class="form-error" hidden></p>
+            <ul class="caja-list" id="cajaList"></ul>
+          </div>
+        </section>
+
+        <section class="finale" aria-label="Cierre">
+          <div class="finale-photo" aria-hidden="true"></div>
+          <div class="finale-shade" aria-hidden="true"></div>
+          <div class="finale-copy">
+            <p class="finale-script">Papá!</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="colophon">
+        <span>La Trifulca</span>
+        <i class="diamond" aria-hidden="true"></i>
+        <span>2027</span>
+      </footer>
+
+      <dialog id="editor" class="sheet">
+        <form id="editorForm" class="editor">
+          <div class="editor-top">
+            <p class="eyebrow">Tarjeta</p>
+            <button class="nav-out" id="editorClose" type="button">Cerrar</button>
+          </div>
+          <label class="field">
+            <span>Título</span>
+            <input id="edTitle" maxlength="140" required />
+          </label>
+          <label class="field">
+            <span>Detalle</span>
+            <textarea id="edDetail" maxlength="2000" rows="3"></textarea>
+          </label>
+          <label class="field">
+            <span>Estado</span>
+            <select id="edStatus"></select>
+          </label>
+          <div class="field">
+            <span>Asignada a</span>
+            <div id="edAssignees" class="assignee-pick" role="group" aria-label="Asignada a"></div>
+          </div>
+          <label class="field">
+            <span>Nota</span>
+            <input id="edNote" maxlength="500" placeholder="Bloqueo, link, lo que haya que saber" />
+          </label>
+          <div class="editor-block">
+            <p class="cal-kicker">Pasos</p>
+            <ul id="edTasks" class="task-list"></ul>
+            <div class="add-line">
+              <input id="edTaskInput" maxlength="300" placeholder="Nuevo paso" />
+              <button class="btn btn-ghost" id="edTaskAdd" type="button">Sumar</button>
+            </div>
+          </div>
+          <div class="editor-block">
+            <p class="cal-kicker">Comentarios</p>
+            <ul id="edComments" class="comment-list"></ul>
+            <div class="add-line">
+              <input id="edComment" maxlength="500" placeholder="Comentario" />
+              <button class="btn btn-cyan" id="edCommentAdd" type="button">Comentar</button>
+            </div>
+            <p id="editorError" class="form-error" hidden></p>
+          </div>
+          <div class="editor-actions">
+            <button class="btn btn-ghost" id="edDelete" type="button">Eliminar</button>
+          </div>
+        </form>
+      </dialog>
+    </div>
+
+    <script src="vendor/lenis.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
