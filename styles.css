@@ -1699,8 +1699,9 @@ body.is-in #gate {
 
 dialog.sheet {
   width: min(760px, calc(100vw - 24px));
-  max-height: min(860px, calc(100vh - 24px));
+  max-height: min(860px, calc(100dvh - 24px));
   overflow: auto;
+  overscroll-behavior: contain;
   padding: 22px 22px 18px;
   border: 1px solid rgba(0, 196, 222, 0.5);
   background: #120f0d;
