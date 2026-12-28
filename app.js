@@ -697,12 +697,17 @@
     els.openDeck.addEventListener("click", openDeck);
     els.openDeckNav.addEventListener("click", openDeck);
     els.deckClose.addEventListener("click", closeDeck);
-    els.deckPrev.addEventListener("click", () => goDeck(deckIndex - 1));
+    els.deckPrev.addEventListener("click", () => goDeck(0));
     els.deckNext.addEventListener("click", () => goDeck(deckIndex + 1));
     els.deckStage.addEventListener("click", async (event) => {
       const pillar = event.target.closest("[data-pillar]");
       if (pillar) {
         goDeck(Number(pillar.dataset.pillar) + 1);
+        return;
+      }
+      const slide = event.target.closest("[data-slide]");
+      if (slide) {
+        goDeck(Number(slide.dataset.slide));
         return;
       }
       const item = event.target.closest("[data-item]");
@@ -735,7 +740,7 @@
       if (event.target instanceof HTMLTextAreaElement) return;
       if (event.key === "Escape") closeDeck();
       if (event.key === "ArrowRight") goDeck(deckIndex + 1);
-      if (event.key === "ArrowLeft" && deckIndex > 0) goDeck(deckIndex - 1);
+      if (event.key === "ArrowLeft" && deckIndex > 0) goDeck(0);
     });
 
     els.loginForm.addEventListener("submit", async (event) => {
@@ -1121,6 +1126,7 @@ Se reparte un tercio de lo ganado hasta el momento en partes iguales. Los otros 
     const total = PILLARS.length + 2;
     els.deckCount.textContent = `${deckIndex + 1} / ${total}`;
     els.deckPrev.disabled = deckIndex === 0;
+    els.deckPrev.textContent = deckIndex === 0 ? "Anterior" : "Menú";
     els.deckNext.textContent = deckIndex === total - 1 ? "Cerrar" : "Siguiente";
 
     if (deckIndex === 0) {
@@ -1134,6 +1140,10 @@ Se reparte un tercio de lo ganado hasta el momento en partes iguales. Los otros 
               <span>${esc(pillar.lead)}</span>
             </button>`,
           ).join("")}
+          <button type="button" class="pillar-card" data-slide="${total - 1}">
+            <strong>Plata y show</strong>
+            <span>Egresos, temporada, stage, movilidad y el reparto.</span>
+          </button>
         </div>`;
       return;
     }
