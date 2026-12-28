@@ -73,6 +73,14 @@
     edCommentAdd: document.getElementById("edCommentAdd"),
     edDelete: document.getElementById("edDelete"),
     editorError: document.getElementById("editorError"),
+    openDeck: document.getElementById("openDeck"),
+    openDeckNav: document.getElementById("openDeckNav"),
+    deck: document.getElementById("deck"),
+    deckStage: document.getElementById("deckStage"),
+    deckCount: document.getElementById("deckCount"),
+    deckClose: document.getElementById("deckClose"),
+    deckPrev: document.getElementById("deckPrev"),
+    deckNext: document.getElementById("deckNext"),
   };
 
   const view = {
@@ -180,6 +188,7 @@
       cards: board.cards,
       logs: board.logs || [],
       moves: board.moves || [],
+      notes: typeof board.notes === "string" ? board.notes : "",
     };
   }
 
@@ -337,6 +346,12 @@
     const moveMatch = path.match(/^\/api\/moves\/([a-z0-9]+)$/i);
     if (moveMatch && method === "DELETE") {
       board.moves = board.moves.filter((move) => move.id !== moveMatch[1]);
+      writeStatic(board);
+      return { state: publicBoard(board) };
+    }
+
+    if (path === "/api/notes" && method === "PATCH") {
+      board.notes = clip(body.text, 4000);
       writeStatic(board);
       return { state: publicBoard(board) };
     }
@@ -679,6 +694,50 @@
   }
 
   function bind() {
+    els.openDeck.addEventListener("click", openDeck);
+    els.openDeckNav.addEventListener("click", openDeck);
+    els.deckClose.addEventListener("click", closeDeck);
+    els.deckPrev.addEventListener("click", () => goDeck(deckIndex - 1));
+    els.deckNext.addEventListener("click", () => goDeck(deckIndex + 1));
+    els.deckStage.addEventListener("click", async (event) => {
+      const pillar = event.target.closest("[data-pillar]");
+      if (pillar) {
+        goDeck(Number(pillar.dataset.pillar) + 1);
+        return;
+      }
+      const item = event.target.closest("[data-item]");
+      if (item) {
+        deckItem = Number(item.dataset.item);
+        renderDeck();
+        return;
+      }
+      if (event.target.closest("#deckNotesEdit")) {
+        notesEditing = true;
+        renderDeck();
+        document.getElementById("deckNotes")?.focus();
+        return;
+      }
+      if (event.target.closest("#deckNotesSave")) {
+        const field = document.getElementById("deckNotes");
+        if (!field) return;
+        try {
+          const data = await api("/api/notes", { method: "PATCH", body: { text: field.value } });
+          state = data.state;
+          notesEditing = false;
+          renderDeck();
+        } catch (error) {
+          if (error.message !== "auth") window.alert(error.message);
+        }
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (els.deck.hidden) return;
+      if (event.target instanceof HTMLTextAreaElement) return;
+      if (event.key === "Escape") closeDeck();
+      if (event.key === "ArrowRight") goDeck(deckIndex + 1);
+      if (event.key === "ArrowLeft" && deckIndex > 0) goDeck(deckIndex - 1);
+    });
+
     els.loginForm.addEventListener("submit", async (event) => {
       event.preventDefault();
       showError(els.loginError, "");
@@ -986,6 +1045,158 @@
     els.filterPerson.value = view.person;
     showApp();
     render();
+  }
+
+  const DEFAULT_NOTES = `Muchas de estas cosas implican un egreso: show multipista, ropa para unificar la estética, posibles cursos, plugins, suscripciones a IA, sesiones y otro contenido, la subida a plataformas, publicidades.
+
+Un objetivo es una buena temporada en septiembre, octubre, noviembre y diciembre de 2027. Lo que entre antes se reparte así: 30% de ganancia y 70% de inversión, a decidir entre todos.
+
+Todos los shows necesitan por lo menos un stage. No podemos estar más de 10 minutos con los instrumentos arriba del escenario. Hay que chequear todo y recién ahí subirnos. Puede ser una persona extra, como el Gula, o el mismo Chelo con un plus.
+
+De cada show se reparte plata en partes iguales para movilidad, sea nafta o Uber. Uses o no uses ese servicio, a cada uno le corresponde.
+
+Se reparte un tercio de lo ganado hasta el momento en partes iguales. Los otros dos tercios se les pagan a las personas que van a trabajar en lo descrito, durante los primeros 45 días del año.`;
+
+  const PILLARS = [
+    {
+      title: "Generación de canciones",
+      lead: "El proceso completo, desde la composición hasta la canción terminada para subir a plataformas.",
+      items: [
+        "Juntar todos los stems disponibles",
+        "Decidir qué se regraba y qué no",
+        "Grabación de voces",
+        "Mezcla",
+        "Master",
+        "Pasar el archivo terminado a otro equipo",
+        "Suscripción a IA o plugins que hagan falta",
+      ],
+    },
+    {
+      title: "Redes sociales",
+      lead: "Objetivo principal: encontrar una forma de comunicación efectiva y original.",
+      items: [
+        "Gestión de la generación de contenido",
+        "Calendarizar, antes de la salida de la canción, un contenido donde la canción ya suene",
+        "Ideas como sesiones enteras de combos o canciones con invitados",
+        "Gestión de contenido en cada show en vivo",
+      ],
+    },
+    {
+      title: "Show en vivo",
+      lead: "Cinco combos de 5 a 10 minutos arman el show: reguetón retro, cumbia retro, casamiento, pop y actual.",
+      items: [
+        "Estética de vestimenta: camisetas de fútbol retro y jeans",
+        "Que todos tengan sistema de monitoreo",
+        "Creación de 5 combos: reguetón retro, cumbia retro, casamiento, pop (Día de enero, Airbag, Tan Biónica) y actual. Cada combo dura entre 5 y 10 minutos",
+        "Micrófonos para todos",
+        "Actualización del rider técnico",
+        "Grabación del show multipista para reemplazos y pistas en vivo",
+        "Gestión de pistas en vivo: si hace falta una computadora y quién las dispara",
+        "Gestión de ensayos",
+      ],
+    },
+    {
+      title: "Contrataciones y gestión administrativa",
+      lead: "Contestar, buscar fechas, decidir plata y sostener el equipo.",
+      items: [
+        "Contestar consultas",
+        "Buscar posibilidades de toque",
+        "Decidir presupuestos",
+        "Registro de ingresos y egresos",
+        "Gestión de la sociedad",
+        "Gestión del equipo de trabajo",
+      ],
+    },
+  ];
+
+  let deckIndex = 0;
+  let deckItem = 0;
+  let notesEditing = false;
+
+  function notesText() {
+    return state.notes && state.notes.trim() ? state.notes : DEFAULT_NOTES;
+  }
+
+  function renderDeck() {
+    const total = PILLARS.length + 2;
+    els.deckCount.textContent = `${deckIndex + 1} / ${total}`;
+    els.deckPrev.disabled = deckIndex === 0;
+    els.deckNext.textContent = deckIndex === total - 1 ? "Cerrar" : "Siguiente";
+
+    if (deckIndex === 0) {
+      els.deckStage.innerHTML = `<p class="deck-kicker">Reunión</p>
+        <h2 class="deck-title">La Trifulca 2027</h2>
+        <p class="deck-lead">Cuatro pilares. Tocá uno para entrar.</p>
+        <div class="pillar-grid">
+          ${PILLARS.map(
+            (pillar, index) => `<button type="button" class="pillar-card" data-pillar="${index}">
+              <strong>${esc(pillar.title)}</strong>
+              <span>${esc(pillar.lead)}</span>
+            </button>`,
+          ).join("")}
+        </div>`;
+      return;
+    }
+
+    if (deckIndex === total - 1) {
+      els.deckStage.innerHTML = `<p class="deck-kicker">Notas</p>
+        <h2 class="deck-title">Plata y show</h2>
+        ${
+          notesEditing
+            ? `<textarea class="deck-notes-edit" id="deckNotes" maxlength="4000">${esc(notesText())}</textarea>
+               <div class="deck-notes-actions">
+                 <button class="btn btn-cyan" id="deckNotesSave" type="button">Guardar</button>
+               </div>`
+            : `<p class="deck-notes">${esc(notesText())}</p>
+               <div class="deck-notes-actions">
+                 <button class="btn btn-ghost" id="deckNotesEdit" type="button">Editar</button>
+               </div>`
+        }`;
+      return;
+    }
+
+    const pillar = PILLARS[deckIndex - 1];
+    els.deckStage.innerHTML = `<p class="deck-kicker">Pilar ${deckIndex}</p>
+      <h2 class="deck-title">${esc(pillar.title)}</h2>
+      <p class="deck-lead">${esc(pillar.lead)}</p>
+      <div class="deck-items">
+        ${pillar.items
+          .map(
+            (item, index) => `<button type="button" class="deck-item${index === deckItem ? " is-on" : ""}" data-item="${index}">
+              <strong>${String(index + 1).padStart(2, "0")}</strong>
+              <span>${esc(item)}</span>
+            </button>`,
+          )
+          .join("")}
+      </div>`;
+  }
+
+  function openDeck() {
+    deckIndex = 0;
+    deckItem = 0;
+    notesEditing = false;
+    els.deck.hidden = false;
+    renderDeck();
+    lenis?.stop();
+  }
+
+  function closeDeck() {
+    els.deck.hidden = true;
+    notesEditing = false;
+    if (!els.editor.open) lenis?.start();
+  }
+
+  function goDeck(next) {
+    const total = PILLARS.length + 2;
+    if (next >= total) {
+      closeDeck();
+      return;
+    }
+    deckIndex = Math.max(0, next);
+    deckItem = 0;
+    notesEditing = false;
+    renderDeck();
+    els.deckStage.scrollTop = 0;
   }
 
   bind();
